@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - PowerFit Gym</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+      <!-- Bootstrap CSS -->
+      <link rel="stylesheet" href="./static5/bootstrap.min.css">
+    <style>
+      :root {
+        --primary: #ff6b00;
+        --secondary: #00a8ff;
+        --accent: #ffd700;
+        --dark: #121212;
+        --darker: #0a0a0a;
+        --light: #f8f9fa;
+        --gray: #2a2a2a;
+      }
+
+      body {
+        background-color: var(--dark);
+        color: var(--light);
+        font-family: 'Montserrat', sans-serif;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+      }
+
+      /* Header Styles */
+      .navbar {
+        background-color: rgba(10, 10, 10, 0.95) !important;
+        padding: 15px 0;
+        transition: all 0.3s ease;
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .navbar-brand {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--primary) !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .nav-link {
+        color: var(--light) !important;
+        font-weight: 600;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        color: var(--primary) !important;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--primary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Section Headers */
+      .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        width: 70px;
+        height: 4px;
+        background: var(--primary);
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .section-subtitle {
+        color: #aaa;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* About Hero */
+      .about-hero {
+        background: linear-gradient(
+            rgba(10, 10, 10, 0.8),
+            rgba(10, 10, 10, 0.9)
+          ),
+          url('./image5/h2.avif');
+        background-size: cover;
+        background-position: center;
+        padding: 150px 0 100px;
+        text-align: center;
+      }
+
+      .about-hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Content Sections */
+      .content-section {
+        padding: 100px 0;
+      }
+
+      .content-section:nth-child(even) {
+        background-color: var(--darker);
+      }
+
+      .content-img {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .content-text {
+        padding: 20px;
+      }
+
+      .content-text h3 {
+        color: var(--primary);
+        margin-bottom: 20px;
+        font-size: 2rem;
+      }
+
+      .stats-container {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        margin-top: 40px;
+      }
+
+      .stat-item {
+        text-align: center;
+        margin: 20px;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--primary);
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 1.2rem;
+        color: #ccc;
+      }
+
+      /* Team Section */
+      .team-card {
+        background: var(--darker);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        border: 1px solid #333;
+      }
+
+      .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        border-color: var(--primary);
+      }
+
+      .team-img {
+        height: 300px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .team-body {
+        padding: 20px;
+        text-align: center;
+      }
+
+      .team-name {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+        color: var(--light);
+      }
+
+      .team-role {
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      /* Values Section */
+      .value-card {
+        text-align: center;
+        padding: 30px 20px;
+        background: var(--darker);
+        border-radius: 10px;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        border: 1px solid #333;
+        height: 100%;
+      }
+
+      .value-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+      }
+
+      .value-icon {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+      }
+
+      /* Footer */
+      .footer-top {
+        background: var(--darker);
+        padding: 80px 0 40px;
+        border-top: 2px solid var(--primary);
+      }
+
+      .footer-links h5 {
+        color: var(--primary);
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+      }
+
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--primary);
+        padding-left: 5px;
+      }
+
+      .social-icons a {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background: var(--gray);
+        border-radius: 50%;
+        text-align: center;
+        line-height: 40px;
+        margin-right: 10px;
+        color: var(--light);
+        transition: all 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        background: var(--primary);
+        transform: translateY(-5px);
+      }
+
+      .footer-bottom {
+        background: #0a0a0a;
+        padding: 20px 0;
+        border-top: 1px solid #333;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        .about-hero-title {
+          font-size: 2.5rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .stat-number {
+          font-size: 2.5rem;
+        }
+      }
+
+      /* Animation Classes */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media(max-width:480px){
+        #stats{display: grid;grid-template-columns: auto auto;}
+        #team{display: grid;grid-template-columns: auto auto;}
+        .team-body{height: 220px;}
+        .team-img{height: 30vh;}
+        .team-body p{font-size: 12px;}
+        #value{display: grid;grid-template-columns: auto auto;gap: 1rem;}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"
+          >Power<span style="color: var(--accent)">Fit</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+      <div class="container">
+        <h1 class="about-hero-title">About PowerFit</h1>
+        <p class="lead">Transforming lives through fitness since 2010</p>
+      </div>
+    </section>
+
+    <!-- Section 1: Our Story -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Our Story</h2>
+          <p class="section-subtitle">
+            From humble beginnings to fitness excellence
+          </p>
+        </div>
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="content-img">
+              <img
+                src="./image5/h2.avif"
+                alt="Our Gym History"
+                class="img-fluid"
+              />
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="content-text">
+              <h3>Building a Fitness Legacy</h3>
+              <p>
+                PowerFit Gym was founded in 2010 by fitness enthusiasts Mark and
+                Sarah Johnson. What started as a small 2,000 sq ft facility with
+                basic equipment has grown into a state-of-the-art fitness center
+                spanning over 15,000 sq ft.
+              </p>
+              <p>
+                Our mission has always been simple: to create an inclusive
+                environment where people of all fitness levels can achieve their
+                health goals. We believe that fitness is not just about physical
+                strength, but about mental resilience and community support.
+              </p>
+              <p>
+                Over the years, we've helped thousands of members transform
+                their lives, from weight loss journeys to athletic performance
+                enhancement. Our commitment to excellence has earned us the
+                "Best Gym in the City" award three years in a row.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-container" id="stats"> 
+          <div class="stat-item">
+            <span class="stat-number">12+</span>
+            <span class="stat-label">Years of Excellence</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">5000+</span>
+            <span class="stat-label">Members Transformed</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">15</span>
+            <span class="stat-label">Certified Trainers</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-label">City Awards</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Our Team -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Meet Our Team</h2>
+          <p class="section-subtitle">
+            Dedicated professionals committed to your success
+          </p>
+        </div>
+        <div class="row" id="team">
+          <div class="col-md-6 col-lg-3 col-sm-6">
+            <div class="team-card fade-in">
+              <div
+                class="team-img"
+                style="
+                  background-image: url('./image5/h4.avif');
+                "
+              ></div>
+              <div class="team-body">
+                <h4 class="team-name">Mark Johnson</h4>
+                <p class="team-role">Founder & Head Trainer</p>
+                <p>
+                  With 15+ years in fitness training, Mark specializes in
+                  strength conditioning and athletic performance.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-6">
+            <div class="team-card fade-in">
+              <div
+                class="team-img"
+                style="
+                  background-image: url('./image5/h5.avif');
+                "
+              ></div>
+              <div class="team-body">
+                <h4 class="team-name">Sarah Johnson</h4>
+                <p class="team-role">Co-Founder & Nutritionist</p>
+                <p>
+                  Sarah combines her expertise in nutrition with fitness to
+                  create holistic wellness programs for our members.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-6">
+            <div class="team-card fade-in">
+              <div
+                class="team-img"
+                style="
+                  background-image: url('./image5/h5.avif');
+                "
+              ></div>
+              <div class="team-body">
+                <h4 class="team-name">Alex Rodriguez</h4>
+                <p class="team-role">Senior Personal Trainer</p>
+                <p>
+                  Alex specializes in functional training and rehabilitation,
+                  helping members recover from injuries while building strength.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-6">
+            <div class="team-card fade-in">
+              <div
+                class="team-img"
+                style="
+                  background-image: url('./image5/h1.avif');
+                "
+              ></div>
+              <div class="team-body">
+                <h4 class="team-name">Jessica Lee</h4>
+                <p class="team-role">Yoga & Group Fitness Instructor</p>
+                <p>
+                  Jessica brings 10 years of yoga expertise and leads our most
+                  popular group fitness classes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Our Values -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Our Values</h2>
+          <p class="section-subtitle">
+            The principles that guide everything we do
+          </p>
+        </div>
+        <div class="row g-sm-3" id="value">
+          <div class="col-md-6 col-lg-3 col-sm-6">
+            <div class="value-card fade-in">
+              <div class="value-icon">
+                <i class="fas fa-heart"></i>
+              </div>
+              <h4>Community First</h4>
+              <p>
+                We believe fitness is better together. Our supportive community
+                is the heart of PowerFit.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-6">
+            <div class="value-card fade-in">
+              <div class="value-icon">
+                <i class="fas fa-dumbbell"></i>
+              </div>
+              <h4>Excellence</h4>
+              <p>
+                We're committed to providing the highest quality equipment,
+                facilities, and training.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-6">
+            <div class="value-card fade-in">
+              <div class="value-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h4>Inclusivity</h4>
+              <p>
+                Fitness is for everyone. We welcome people of all ages,
+                backgrounds, and fitness levels.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 col-sm-6">
+            <div class="value-card fade-in">
+              <div class="value-icon">
+                <i class="fas fa-rocket"></i>
+              </div>
+              <h4>Innovation</h4>
+              <p>
+                We continuously evolve our programs and facilities to
+                incorporate the latest fitness science.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Our Facility -->
+    <section class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Our Facility</h2>
+          <p class="section-subtitle">
+            State-of-the-art equipment in a premium environment
+          </p>
+        </div>
+        <div class="row align-items-center">
+          <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+            <div class="content-img">
+              <img
+                src="./image5/h.avif"
+                alt="Our Facility"
+                class="img-fluid"
+              />
+            </div>
+          </div>
+          <div class="col-lg-6 order-lg-1">
+            <div class="content-text">
+              <h3>World-Class Training Environment</h3>
+              <p>
+                Our 15,000 sq ft facility is designed with your fitness journey
+                in mind. We've invested in the latest equipment from leading
+                brands to ensure you have everything needed to achieve your
+                goals.
+              </p>
+              <ul class="list-unstyled">
+                <li class="mb-2">
+                  <i class="fas fa-check text-primary me-2"></i>
+                  <strong>Strength Zone:</strong> Comprehensive free weights and
+                  resistance machines
+                </li>
+                <li class="mb-2">
+                  <i class="fas fa-check text-primary me-2"></i>
+                  <strong>Cardio Theater:</strong> 50+ cardio machines with
+                  personal entertainment systems
+                </li>
+                <li class="mb-2">
+                  <i class="fas fa-check text-primary me-2"></i>
+                  <strong>Functional Training Area:</strong> Dedicated space for
+                  functional movements and HIIT
+                </li>
+                <li class="mb-2">
+                  <i class="fas fa-check text-primary me-2"></i>
+                  <strong>Group Fitness Studio:</strong> Spacious studio for
+                  classes and yoga
+                </li>
+                <li class="mb-2">
+                  <i class="fas fa-check text-primary me-2"></i>
+                  <strong>Recovery Zone:</strong> Featuring sauna, steam room,
+                  and hydro-massage beds
+                </li>
+              </ul>
+              <p>
+                We maintain the highest standards of cleanliness and equipment
+                maintenance to ensure your safety and comfort during every
+                visit.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Top Section -->
+    <footer class="footer-top">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4 col-sm-6">
+            <h3 class="mb-4" style="color: var(--primary)">
+              Power<span style="color: var(--accent)">Fit</span>
+            </h3>
+            <p>
+              Transform your body and mind with PowerFit Gym. We offer
+              state-of-the-art facilities, expert trainers, and a supportive
+              community to help you achieve your fitness goals.
+            </p>
+            <div class="social-icons mt-4">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-4 col-sm-6">
+            <h5 class="footer-links">Quick Links</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4 col-sm-6">
+            <h5 class="footer-links">Services</h5>
+            <ul>
+              <li><a href="#">Personal Training</a></li>
+              <li><a href="#">Group Classes</a></li>
+              <li><a href="#">Nutrition Planning</a></li>
+              <li><a href="#">Equipment Sales</a></li>
+              <li><a href="#">Membership Plans</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4 col-sm-6">
+            <h5 class="footer-links">Contact Info</h5>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt me-2"></i> 123 Fitness Street,
+                Gym City
+              </li>
+              <li><i class="fas fa-phone me-2"></i> (555) 123-4567</li>
+              <li><i class="fas fa-envelope me-2"></i> info@powerfit.com</li>
+              <li><i class="fas fa-clock me-2"></i> Open 24/7 for members</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom text-center py-3">
+      <div class="container">
+        <p class="mb-0">&copy; 2023 PowerFit Gym. All rights reserved.</p>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="./static5/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Setup scroll animations
+      document.addEventListener('DOMContentLoaded', function () {
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        fadeElements.forEach((element) => {
+          observer.observe(element);
+        });
+      });
+    </script>
+  </body>
+</html>

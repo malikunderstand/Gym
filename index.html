@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PowerFit Gym - Transform Your Body</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+     <!-- Bootstrap CSS -->
+      <link rel="stylesheet" href="./static5/bootstrap.min.css">
+    <style>
+      :root {
+        --primary: #ff6b00;
+        --secondary: #00a8ff;
+        --accent: #ffd700;
+        --dark: #121212;
+        --darker: #0a0a0a;
+        --light: #f8f9fa;
+        --gray: #2a2a2a;
+      }
+
+      body {
+        background-color: var(--dark);
+        color: var(--light);
+        font-family: 'Montserrat', sans-serif;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: 'Oswald', sans-serif;
+        font-weight: 700;
+      }
+
+      /* Header Styles */
+      .navbar {
+        background-color: rgba(10, 10, 10, 0.95) !important;
+        padding: 15px 0;
+        transition: all 0.3s ease;
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .navbar-brand {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--primary) !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .nav-link {
+        color: var(--light) !important;
+        font-weight: 600;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        color: var(--primary) !important;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--primary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .search-box {
+        background: var(--gray);
+        border: 1px solid #444;
+        border-radius: 30px;
+        padding: 8px 15px;
+        color: var(--light);
+      }
+
+      .search-box:focus {
+        box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.25);
+        border-color: var(--primary);
+      }
+
+      .cart-icon {
+        position: relative;
+        font-size: 1.5rem;
+        color: var(--light);
+        transition: all 0.3s ease;
+      }
+
+      .cart-icon:hover {
+        color: var(--primary);
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--primary);
+        color: var(--dark);
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        background: linear-gradient(
+            rgba(10, 10, 10, 0.7),
+            rgba(10, 10, 10, 0.9)
+          ),
+          url('./image5/h.avif');
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        z-index: 2;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+        color: #ddd;
+      }
+
+      .btn-primary-custom {
+        background: linear-gradient(45deg, var(--primary), #ff8c00);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(255, 107, 0, 0.4);
+      }
+
+      .btn-primary-custom:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 107, 0, 0.6);
+      }
+
+      /* Section Headers */
+      .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        width: 70px;
+        height: 4px;
+        background: var(--primary);
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .section-subtitle {
+        color: #aaa;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Carousel */
+      .carousel-item {
+        height: 500px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .carousel-caption {
+        background: rgba(10, 10, 10, 0.7);
+        padding: 20px;
+        border-radius: 10px;
+        bottom: 30%;
+      }
+
+      /* Product Cards */
+      .product-card {
+        background: var(--darker);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 1px solid #333;
+        margin-bottom: 30px;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        border-color: var(--primary);
+      }
+
+      .product-img {
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .product-body {
+        padding: 20px;
+      }
+
+      .product-title {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: var(--light);
+      }
+
+      .product-price {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      .product-rating {
+        color: var(--accent);
+      }
+
+      .btn-add-to-cart {
+        background: var(--primary);
+        color: var(--dark);
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+        font-weight: 600;
+        width: 100%;
+        transition: all 0.3s ease;
+      }
+
+      .btn-add-to-cart:hover {
+        background: #ff8c00;
+      }
+
+      /* Category Section */
+      .category-card {
+        height: 200px;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+      }
+
+      .category-card:hover {
+        transform: scale(1.05);
+      }
+
+      .category-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.5s ease;
+      }
+
+      .category-card:hover .category-img {
+        transform: scale(1.1);
+      }
+
+      .category-title {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        padding: 20px;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      /* Gallery */
+      .gallery-item {
+        height: 250px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .gallery-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.5s ease;
+      }
+
+      .gallery-item:hover .gallery-img {
+        transform: scale(1.1);
+      }
+
+      .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 107, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+
+      /* Subscribe Section */
+      .subscribe-section {
+        background: linear-gradient(
+            rgba(10, 10, 10, 0.9),
+            rgba(10, 10, 10, 0.9)
+          ),
+          url('./image5/h4.avif');
+        background-size: cover;
+        background-position: center;
+        padding: 100px 0;
+      }
+
+      .subscribe-form {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .form-control-custom {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid #444;
+        border-radius: 30px;
+        padding: 12px 20px;
+        color: white;
+      }
+
+      .form-control-custom:focus {
+        box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.25);
+        border-color: var(--primary);
+      }
+
+      /* Accordion */
+      .accordion-button {
+        background: var(--darker);
+        color: var(--light);
+        font-weight: 600;
+        border: 1px solid #333;
+      }
+
+      .accordion-button:not(.collapsed) {
+        background: var(--gray);
+        color: var(--primary);
+        box-shadow: none;
+      }
+
+      .accordion-button:focus {
+        box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.25);
+      }
+
+      .accordion-body {
+        background: var(--darker);
+        color: #ccc;
+        border: 1px solid #333;
+        border-top: none;
+      }
+
+      /* Testimonials */
+      .testimonial-card {
+        background: var(--darker);
+        border-radius: 10px;
+        padding: 30px;
+        margin: 15px;
+        border: 1px solid #333;
+        transition: all 0.3s ease;
+      }
+
+      .testimonial-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-5px);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 20px;
+        color: #ccc;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+      }
+
+      .author-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        margin-right: 15px;
+        object-fit: cover;
+      }
+
+      .author-name {
+        font-weight: 700;
+        margin-bottom: 0;
+      }
+
+      .author-title {
+        color: #aaa;
+        font-size: 0.9rem;
+      }
+
+      /* Footer */
+      .footer-top {
+        background: var(--darker);
+        padding: 80px 0 40px;
+        border-top: 2px solid var(--primary);
+      }
+
+      .footer-links h5 {
+        color: var(--primary);
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+      }
+
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--primary);
+        padding-left: 5px;
+      }
+
+      .social-icons a {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background: var(--gray);
+        border-radius: 50%;
+        text-align: center;
+        line-height: 40px;
+        margin-right: 10px;
+        color: var(--light);
+        transition: all 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        background: var(--primary);
+        transform: translateY(-5px);
+      }
+
+      .footer-bottom {
+        background: #0a0a0a;
+        padding: 20px 0;
+        border-top: 1px solid #333;
+      }
+
+      /* Cart Modal */
+      .cart-modal .modal-content {
+        background: var(--darker);
+        color: var(--light);
+        border: 1px solid #333;
+      }
+
+      .cart-modal .modal-header {
+        border-bottom: 1px solid #333;
+      }
+
+      .cart-modal .modal-footer {
+        border-top: 1px solid #333;
+      }
+
+      .cart-item {
+        display: flex;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #333;
+      }
+
+      .cart-item-img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        margin-right: 15px;
+      }
+
+      .cart-item-details {
+        flex: 1;
+      }
+
+      .cart-item-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .cart-item-price {
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .cart-item-quantity {
+        display: flex;
+        align-items: center;
+        margin: 10px 0;
+      }
+
+      .quantity-btn {
+        background: var(--gray);
+        border: none;
+        color: var(--light);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .quantity-input {
+        width: 50px;
+        text-align: center;
+        background: transparent;
+        border: 1px solid #444;
+        color: var(--light);
+        margin: 0 10px;
+        border-radius: 5px;
+      }
+
+      .remove-item {
+        color: #ff4757;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+      }
+
+      .cart-total {
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-align: right;
+        margin: 20px 0;
+      }
+
+      /* Search Results Section */
+      .search-results-section {
+        padding: 50px 0;
+        background-color: var(--darker);
+      }
+
+      .search-results-header {
+        margin-bottom: 30px;
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 40px 0;
+        color: #aaa;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .carousel-item {
+          height: 300px;
+        }
+      }
+
+      /* Animation Classes */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Pulse Animation */
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .pulse {
+        animation: pulse 2s infinite;
+      }
+
+      @media(max-width:480px){
+        .hero-title{font-size: 20px;margin-top: 30px;}
+        #products-container{display: grid;grid-template-columns: auto auto;height:auto;}
+        #new-products-container{display: grid;grid-template-columns: auto auto;height:auto;}
+        .product-body{height:150px;}
+        .product-title{font-size: 10px;}
+        .btn-add-to-cart{font-size: 8px;}
+        #category{display: grid;grid-template-columns: auto auto;height:auto;}
+        #gallery{display: grid;grid-template-columns: auto auto;height:auto;}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#"
+          >Power<span style="color: var(--accent)">Fit</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#products">Products</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#categories">Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#testimonials">Testimonials</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center">
+            <div class="input-group me-3">
+              <input
+                type="text"
+                class="form-control search-box"
+                id="search-input"
+                placeholder="Search products..."
+              />
+              <button
+                class="btn btn-outline-light"
+                type="button"           
+              >
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            <a
+              href="#"
+              class="cart-icon position-relative"
+              data-bs-toggle="modal"
+              data-bs-target="#cartModal"
+            >
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section mt-sm-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 hero-content">
+            <h1 class="hero-title">Transform Your Body, Transform Your Life</h1>
+            <p class="hero-subtitle">
+              Join PowerFit Gym today and get access to world-class equipment,
+              expert trainers, and a supportive community.
+            </p>
+            <button class="btn btn-primary-custom me-3">Join Now</button>
+            <button class="btn btn-outline-light">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carousel + Description Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div
+              id="gymCarousel"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-indicators">
+                <button
+                  type="button"
+                  data-bs-target="#gymCarousel"
+                  data-bs-slide-to="0"
+                  class="active"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#gymCarousel"
+                  data-bs-slide-to="1"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#gymCarousel"
+                  data-bs-slide-to="2"
+                ></button>
+              </div>
+              <div class="carousel-inner rounded">
+                <div
+                  class="carousel-item active"
+                  style="background-image: url('./image5/h1.avif')"
+                >
+                  <div class="carousel-caption">
+                    <h3>State-of-the-Art Equipment</h3>
+                    <p>Latest fitness technology for optimal results</p>
+                  </div>
+                </div>
+                <div
+                  class="carousel-item"
+                  style="background-image: url('./image5/h.avif')"
+                >
+                  <div class="carousel-caption">
+                    <h3>Expert Personal Trainers</h3>
+                    <p>Customized workout plans for your goals</p>
+                  </div>
+                </div>
+                <div
+                  class="carousel-item"
+                  style="background-image: url('./image5/h2.avif')"
+                >
+                  <div class="carousel-caption">
+                    <h3>Group Fitness Classes</h3>
+                    <p>Motivating workouts with like-minded people</p>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#gymCarousel"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#gymCarousel"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="section-title">Why Choose PowerFit?</h2>
+            <p class="lead">
+              At PowerFit, we're committed to helping you achieve your fitness
+              goals with our comprehensive approach to health and wellness.
+            </p>
+            <ul class="list-unstyled">
+              <li class="mb-3">
+                <i class="fas fa-check text-primary me-2"></i> 24/7 access to
+                premium facilities
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-primary me-2"></i> Certified
+                personal trainers
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-primary me-2"></i> Nutritional
+                guidance and meal plans
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-primary me-2"></i> Diverse group
+                fitness classes
+              </li>
+              <li class="mb-3">
+                <i class="fas fa-check text-primary me-2"></i> State-of-the-art
+                equipment
+              </li>
+            </ul>
+            <button class="btn btn-primary-custom mt-3">
+              Learn More About Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="products" class="py-5 bg-darker">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">
+            Discover our premium selection of fitness equipment and supplements
+          </p>
+        </div>
+        <div class="row" id="products-container">
+          <!-- Products will be dynamically added here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- New Product Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">New Arrivals</h2>
+          <p class="section-subtitle">
+            Check out our latest fitness products and accessories
+          </p>
+        </div>
+        <div class="row" id="new-products-container">
+          <!-- New products will be dynamically added here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Section -->
+    <section id="categories" class="py-5 bg-darker">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Shop By Category</h2>
+          <p class="section-subtitle">
+            Find exactly what you need for your fitness journey
+          </p>
+        </div>
+        <div class="row" id="category">
+          <div class="col-md-4 col-sm-6">
+            <div class="category-card">
+              <img
+                src="./image5/h.avif"
+                alt="Strength Training"
+                class="category-img"
+              />
+              <div class="category-title">Strength Training</div>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6">
+            <div class="category-card">
+              <img
+                src="./image5/h1.avif"
+                alt="Cardio Equipment"
+                class="category-img"
+              />
+              <div class="category-title">Cardio Equipment</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="category-card">
+              <img
+                src="./image5/h2.avif"
+                alt="Supplements"
+                class="category-img"
+              />
+              <div class="category-title">Supplements</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Our Gym in Action</h2>
+          <p class="section-subtitle">
+            Take a look at our state-of-the-art facilities and vibrant community
+          </p>
+        </div>
+        <div class="row" id="gallery">
+          <div class="col-md-4">
+            <div class="gallery-item">
+              <img src="./image5/h.avif" alt="Gym Facility" class="gallery-img" />
+              <div class="gallery-overlay">
+                <i class="fas fa-search-plus fa-3x"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6">
+            <div class="gallery-item">
+              <img src="./image5/h1.avif" alt="Weight Area" class="gallery-img" />
+              <div class="gallery-overlay">
+                <i class="fas fa-search-plus fa-3x"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6">
+            <div class="gallery-item">
+              <img src="./image5/h2.avif" alt="Group Class" class="gallery-img" />
+              <div class="gallery-overlay">
+                <i class="fas fa-search-plus fa-3x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="subscribe-section py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <h2 class="section-title text-white">Stay Updated</h2>
+            <p class="section-subtitle text-light mb-4">
+              Subscribe to our newsletter for the latest fitness tips, product
+              updates, and exclusive offers.
+            </p>
+            <form class="subscribe-form">
+              <div class="input-group">
+                <input
+                  type="email"
+                  class="form-control form-control-custom"
+                  placeholder="Enter your email address"
+                />
+                <button class="btn btn-primary-custom" type="submit">
+                  Subscribe
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Question Accordion Section -->
+    <section class="py-5 bg-darker">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">
+            Find answers to common questions about our gym and services
+          </p>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseOne"
+                  >
+                    What are your gym hours?
+                  </button>
+                </h2>
+                <div
+                  id="collapseOne"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    Our gym is open 24/7 for members. Staffed hours are from
+                    5:00 AM to 11:00 PM on weekdays, and 6:00 AM to 10:00 PM on
+                    weekends.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseTwo"
+                  >
+                    Do you offer personal training?
+                  </button>
+                </h2>
+                <div
+                  id="collapseTwo"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    Yes, we have certified personal trainers available for
+                    one-on-one sessions. You can choose from various packages
+                    based on your fitness goals and budget.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseThree"
+                  >
+                    What amenities are included with membership?
+                  </button>
+                </h2>
+                <div
+                  id="collapseThree"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div class="accordion-body">
+                    All memberships include access to our weight training area,
+                    cardio equipment, locker rooms, and showers. Premium
+                    memberships also include group fitness classes, pool access,
+                    and sauna.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section id="testimonials" class="py-5">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">What Our Members Say</h2>
+          <p class="section-subtitle">
+            Hear from our satisfied members about their PowerFit experience
+          </p>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="testimonial-text">
+                "PowerFit has completely transformed my fitness journey. The
+                trainers are knowledgeable and the community is incredibly
+                supportive."
+              </div>
+              <div class="testimonial-author">
+                <img src="./image5/t.jpg" alt="John Doe" class="author-img" />
+                <div>
+                  <p class="author-name">John Doe</p>
+                  <p class="author-title">Member for 2 years</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="testimonial-text">
+                "I've tried several gyms before, but PowerFit stands out with
+                its state-of-the-art equipment and friendly staff. Highly
+                recommended!"
+              </div>
+              <div class="testimonial-author">
+                <img src="./image5/t1.jpg" alt="Jane Smith" class="author-img" />
+                <div>
+                  <p class="author-name">Jane Smith</p>
+                  <p class="author-title">Member for 1 year</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card">
+              <div class="testimonial-text">
+                "The group classes are amazing! I've never been more motivated
+                to work out. The energy in this gym is contagious."
+              </div>
+              <div class="testimonial-author">
+                <img
+                  src="./image5/t2.jpg"
+                  alt="Mike Johnson"
+                  class="author-img"
+                />
+                <div>
+                  <p class="author-name">Mike Johnson</p>
+                  <p class="author-title">Member for 6 months</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Review Section -->
+    <section class="py-5 bg-darker">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Product Reviews</h2>
+          <p class="section-subtitle">
+            See what customers are saying about our products
+          </p>
+        </div>
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="review-item bg-gray p-4 rounded mb-4">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h5 class="mb-0">Premium Protein Powder</h5>
+                <div class="product-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+              <p class="mb-0">
+                "This protein powder mixes well and tastes great. I've noticed
+                significant improvements in my recovery time since I started
+                using it." - Sarah T.
+              </p>
+            </div>
+            <div class="review-item bg-gray p-4 rounded mb-4">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h5 class="mb-0">Adjustable Dumbbell Set</h5>
+                <div class="product-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+              <p class="mb-0">
+                "Space-saving and versatile. Perfect for my home gym. The weight
+                adjustment mechanism is smooth and secure." - Mark R.
+              </p>
+            </div>
+            <div class="text-center">
+              <button class="btn btn-primary-custom">See All Reviews</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Top Section -->
+    <footer class="footer-top">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+            <h3 class="mb-4" style="color: var(--primary)">
+              Power<span style="color: var(--accent)">Fit</span>
+            </h3>
+            <p>
+              Transform your body and mind with PowerFit Gym. We offer
+              state-of-the-art facilities, expert trainers, and a supportive
+              community to help you achieve your fitness goals.
+            </p>
+            <div class="social-icons mt-4">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 col-sm-6 mb-4">
+            <h5 class="footer-links">Quick Links</h5>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+            <h5 class="footer-links">Services</h5>
+            <ul>
+              <li><a href="#">Personal Training</a></li>
+              <li><a href="#">Group Classes</a></li>
+              <li><a href="#">Nutrition Planning</a></li>
+              <li><a href="#">Equipment Sales</a></li>
+              <li><a href="#">Membership Plans</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+            <h5 class="footer-links">Contact Info</h5>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt me-2"></i> 123 Fitness Street,
+                Gym City
+              </li>
+              <li><i class="fas fa-phone me-2"></i> (555) 123-4567</li>
+              <li><i class="fas fa-envelope me-2"></i> info@powerfit.com</li>
+              <li><i class="fas fa-clock me-2"></i> Open 24/7 for members</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom text-center py-3">
+      <div class="container">
+        <p class="mb-0">&copy; 2023 PowerFit Gym. All rights reserved.</p>
+      </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal fade cart-modal" id="cartModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Your Shopping Cart</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="cart-items">
+              <!-- Cart items will be dynamically added here -->
+              <p class="text-center py-4" id="empty-cart-message">
+                Your cart is empty
+              </p>
+            </div>
+            <div class="cart-total d-none">
+              Total: $<span id="cart-total-price">0.00</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Continue Shopping
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary-custom d-none"
+              id="checkout-btn"
+            >
+              Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="./static5/gym.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="./static5/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
